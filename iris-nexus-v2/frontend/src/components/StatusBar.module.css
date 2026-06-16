@@ -1,0 +1,80 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 48px;
+  background: rgba(10,10,18,0.9);
+  border-bottom: 1px solid var(--iris-border);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--iris-cyan);
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.logo span:first-child { color: var(--iris-indigo); }
+.version {
+  font-size: 9px;
+  color: var(--iris-muted);
+  margin-left: 6px;
+  letter-spacing: 1px;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 400px;
+  margin: 0 32px;
+}
+
+.stepLabel {
+  font-size: 9px;
+  color: var(--iris-muted);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.track {
+  flex: 1;
+  height: 2px;
+  background: var(--iris-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 2px;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid;
+  border-radius: var(--radius);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}

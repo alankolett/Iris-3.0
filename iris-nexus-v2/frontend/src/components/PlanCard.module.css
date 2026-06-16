@@ -1,0 +1,66 @@
+.card {
+  margin-top: 8px;
+  border: 1px solid var(--iris-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgba(0,0,0,0.3);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: rgba(124,58,237,0.08);
+  border-bottom: 1px solid var(--iris-border);
+}
+
+.intent {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--iris-indigo);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.confidence {
+  font-size: 9px;
+  color: var(--iris-muted);
+}
+
+.steps {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.icon {
+  font-size: 10px;
+  width: 12px;
+  flex-shrink: 0;
+  transition: color 0.3s;
+}
+
+.label {
+  font-size: 11px;
+  transition: color 0.3s;
+  flex: 1;
+}
+
+.activeBar {
+  position: absolute;
+  bottom: -2px;
+  left: 20px;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--iris-cyan), transparent);
+  transform-origin: left;
+}

@@ -1,0 +1,88 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--iris-bg);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,245,255,0.015) 2px,
+    rgba(0,245,255,0.015) 4px
+  );
+  pointer-events: none;
+  animation: scan 8s linear infinite;
+}
+
+@keyframes scan {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(560px, 90vw);
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--iris-cyan);
+  text-shadow: 0 0 40px rgba(0,245,255,0.6), 0 0 80px rgba(0,245,255,0.3);
+  letter-spacing: 8px;
+}
+
+.logo span {
+  color: var(--iris-indigo);
+  text-shadow: 0 0 40px rgba(124,58,237,0.6);
+}
+
+.version {
+  font-size: 10px;
+  color: var(--iris-muted);
+  letter-spacing: 3px;
+}
+
+.terminal {
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.line {
+  font-size: 12px;
+  color: var(--iris-green);
+  text-shadow: 0 0 8px rgba(0,255,136,0.5);
+}
+
+.cursor {
+  color: var(--iris-cyan);
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.progressTrack {
+  height: 2px;
+  background: var(--iris-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--iris-indigo), var(--iris-cyan));
+  box-shadow: 0 0 12px var(--iris-cyan);
+}

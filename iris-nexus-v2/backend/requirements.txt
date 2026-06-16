@@ -1,0 +1,24 @@
+# Core backend
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-dotenv>=1.0.0
+websockets>=12.0
+pydantic>=2.0.0
+
+# AI providers
+google-generativeai>=0.5.0
+groq>=0.8.0
+requests>=2.31.0
+
+# Memory
+chromadb>=0.5.0
+aiosqlite>=0.20.0
+
+# Tools — OS control
+pywin32>=306          # AppTool (Windows only)
+playwright>=1.44.0    # WebTool (run: playwright install chromium)
+pyperclip>=1.8.2      # ClipTool
+
+# Utilities
+beautifulsoup4>=4.12.0
+lxml>=5.2.0
