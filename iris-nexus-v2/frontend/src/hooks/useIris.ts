@@ -9,7 +9,7 @@ export function useIris() {
   const ws  = useRef<WebSocket | null>(null)
   const store = useIrisStore()
 
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     connect()

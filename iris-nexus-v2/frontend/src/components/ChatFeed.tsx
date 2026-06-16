@@ -53,11 +53,33 @@ export default function ChatFeed() {
           <div className={styles.welcomeSub}>
             AI agent system ready. Type a command below.
           </div>
-          <div className={styles.suggestions}>
+          <motion.div 
+            className={styles.suggestions}
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: { opacity: 0 },
+              visible: {
+                opacity: 1,
+                transition: { staggerChildren: 0.15, delayChildren: 2.2 }
+              }
+            }}
+          >
             {['open notepad', 'search the web for AI news', 'list files on desktop', 'run command ipconfig'].map(s => (
-              <div key={s} className={styles.suggestion}>{s}</div>
+              <motion.div 
+                key={s} 
+                className={styles.suggestion}
+                variants={{
+                  hidden: { opacity: 0, y: 10 },
+                  visible: { opacity: 1, y: 0 }
+                }}
+                whileHover={{ scale: 1.03, backgroundColor: 'rgba(0, 245, 255, 0.08)', borderColor: 'var(--iris-cyan)' }}
+                whileTap={{ scale: 0.96 }}
+              >
+                {s}
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
       )}
 

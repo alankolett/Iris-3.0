@@ -30,16 +30,31 @@ export default function ConfirmCard({ plan, onConfirm, onReject }: Props) {
           </div>
         </div>
 
-        <div className={styles.steps}>
+        <motion.div 
+          className={styles.steps}
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: { opacity: 1, transition: { staggerChildren: 0.08 } }
+          }}
+        >
           {(plan?.steps ?? []).map((step: any, i: number) => (
-            <div key={i} className={styles.step}>
+            <motion.div 
+              key={i} 
+              className={styles.step}
+              variants={{
+                hidden: { opacity: 0, x: -15 },
+                visible: { opacity: 1, x: 0 }
+              }}
+            >
               <span className={styles.num}>{i + 1}</span>
               <span className={styles.stepText}>
                 [{step.tool}] {JSON.stringify(step.params ?? {}).slice(0, 60)}
               </span>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         <div className={styles.actions}>
           <motion.button

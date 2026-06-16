@@ -9,6 +9,7 @@ interface Props { onSend: (text: string) => void }
 export default function CommandInput({ onSend }: Props) {
   const [input,   setInput]   = useState('')
   const [histIdx, setHistIdx] = useState(-1)
+  const [focused, setFocused] = useState(false)
   const inputRef              = useRef<HTMLInputElement>(null)
   const { status, history }   = useIrisStore()
   const busy = status === 'PLANNING' || status === 'EXECUTING'
@@ -51,13 +52,21 @@ export default function CommandInput({ onSend }: Props) {
         />
       )}
 
-      <div className={styles.row}>
+      <motion.div 
+        className={styles.row}
+        animate={{
+          backgroundColor: focused ? 'rgba(0, 245, 255, 0.03)' : 'transparent',
+          boxShadow: focused ? '0 0 15px rgba(0, 245, 255, 0.1)' : '0 0 0px transparent'
+        }}
+        transition={{ duration: 0.3 }}
+        style={{ padding: '4px 8px', borderRadius: 'var(--radius)' }}
+      >
         {/* prompt symbol */}
         <motion.span
           className={styles.prompt}
           animate={busy
             ? { color: ['var(--iris-cyan)', 'var(--iris-indigo)', 'var(--iris-cyan)'] }
-            : { color: 'var(--iris-cyan)' }
+            : { color: focused ? 'var(--iris-cyan)' : 'var(--iris-muted)' }
           }
           transition={{ duration: 1.5, repeat: Infinity }}
         >
@@ -70,6 +79,8 @@ export default function CommandInput({ onSend }: Props) {
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={onKey}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           placeholder={busy ? 'IRIS is thinking...' : 'Enter a command...'}
           disabled={busy}
           autoComplete="off"
@@ -85,7 +96,7 @@ export default function CommandInput({ onSend }: Props) {
         >
           {busy ? '◌' : '▶'}
         </motion.button>
-      </div>
+      </motion.div>
 
       <div className={styles.hint}>
         ENTER to send · ↑↓ history · ESC to cancel

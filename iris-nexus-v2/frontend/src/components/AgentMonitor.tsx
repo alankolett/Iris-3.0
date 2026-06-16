@@ -44,12 +44,20 @@ export default function AgentMonitor() {
       </div>
 
       {/* metrics */}
-      <div className={styles.metrics}>
+      <motion.div 
+        className={styles.metrics}
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: { opacity: 0 },
+          visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+        }}
+      >
         <Metric label="STATE"    value={status} color={STATUS_COLOR[status]} />
         <Metric label="STEP"     value={steps.length ? `${currentStep + 1}/${steps.length}` : '—'} />
         <Metric label="MEMORY"   value={`${memHits} hits`} color="var(--iris-indigo)" />
         <Metric label="MSGS"     value={String(messages.length)} />
-      </div>
+      </motion.div>
 
       {/* step list */}
       <div className={styles.section}>
@@ -99,18 +107,38 @@ export default function AgentMonitor() {
       {/* memory section */}
       <div className={styles.section}>
         <div className={styles.sectionTitle}>MEMORY CONTEXT</div>
-        <div className={styles.memList}>
-          {messages
-            .filter(m => m.type === 'memory')
-            .slice(-3)
-            .map((m, i) => (
-              <div key={i} className={styles.memItem}>
-                <span className={styles.memDot}>◈</span>
-                <span className={styles.memText}>{m.text?.slice(0, 60)}...</span>
-              </div>
-            ))}
+        <motion.div 
+          className={styles.memList}
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+          }}
+        >
+          <AnimatePresence>
+            {messages
+              .filter(m => m.type === 'memory')
+              .slice(-3)
+              .map((m, i) => (
+                <motion.div 
+                  key={i} 
+                  className={styles.memItem}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                >
+                  <motion.span 
+                    className={styles.memDot}
+                    animate={{ opacity: [0.5, 1, 0.5] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >◈</motion.span>
+                  <span className={styles.memText}>{m.text?.slice(0, 60)}...</span>
+                </motion.div>
+              ))}
+          </AnimatePresence>
           {memHits === 0 && <div className={styles.empty}>No memory recall yet</div>}
-        </div>
+        </motion.div>
       </div>
     </div>
   )
@@ -118,11 +146,18 @@ export default function AgentMonitor() {
 
 function Metric({ label, value, color }: { label: string; value: string; color?: string }) {
   return (
-    <div className={styles.metric}>
+    <motion.div 
+      className={styles.metric}
+      variants={{
+        hidden: { opacity: 0, scale: 0.9 },
+        visible: { opacity: 1, scale: 1 }
+      }}
+      whileHover={{ scale: 1.05, backgroundColor: 'rgba(255, 255, 255, 0.03)' }}
+    >
       <span className={styles.metricLabel}>{label}</span>
       <span className={styles.metricValue} style={{ color: color ?? 'var(--iris-text)' }}>
         {value}
       </span>
-    </div>
+    </motion.div>
   )
 }
